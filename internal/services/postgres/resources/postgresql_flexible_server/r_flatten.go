@@ -121,6 +121,14 @@ func flattenFlexibleServerDataEncryption(de *servers.DataEncryption) ([]any, err
 		item["geo_backup_user_assigned_identity_id"] = parsed.ID()
 	}
 
+	if de.PrimaryFederatedIdentityClientId != nil {
+		item["primary_federated_identity_client_id"] = *de.PrimaryFederatedIdentityClientId
+	}
+
+	if de.GeoBackupFederatedIdentityClientId != nil {
+		item["geo_backup_federated_identity_client_id"] = *de.GeoBackupFederatedIdentityClientId
+	}
+
 	return []any{item}, nil
 }
 

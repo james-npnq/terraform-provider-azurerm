@@ -288,6 +288,14 @@ func expandFlexibleServerDataEncryption(input []any) *servers.DataEncryption {
 		dataEncryption.GeoBackupUserAssignedIdentityId = pointer.To(geoBackupUserAssignedIdentityId)
 	}
 
+	if primaryFederatedIdentityClientId := v["primary_federated_identity_client_id"].(string); primaryFederatedIdentityClientId != "" {
+		dataEncryption.PrimaryFederatedIdentityClientId = pointer.To(primaryFederatedIdentityClientId)
+	}
+
+	if geoBackupFederationIdentityClientId := v["geo_backup_federated_identity_client_id"].(string); geoBackupFederationIdentityClientId != "" {
+		dataEncryption.GeoBackupFederatedIdentityClientId = pointer.To(geoBackupFederationIdentityClientId)
+	}
+
 	return &dataEncryption
 }
 
