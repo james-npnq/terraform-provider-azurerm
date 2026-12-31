@@ -389,6 +389,24 @@ func postgresqlFlexibleServerSchema() map[string]*pluginsdk.Schema {
 						Optional:     true,
 						ValidateFunc: commonids.ValidateUserAssignedIdentityID,
 					},
+					"primary_federated_identity_client_id": {
+						Description:  "Client id of multi-tenant Microsoft Entra application.",
+						Type:         pluginsdk.TypeString,
+						Optional:     true,
+						ValidateFunc: validation.IsUUID,
+						RequiredWith: []string{
+							"customer_managed_key.0.primary_user_assigned_identity_id",
+						},
+					},
+					"geo_backup_federated_identity_client_id": {
+						Description: "Client id of multi-tenant Microsoft Entra application for when it is configured to support geographically redundant backups.",
+						Type: pluginsdk.TypeString,
+						Optional: true,
+						ValidateFunc: validation.IsUUID,
+						RequiredWith: []string{
+							"customer_managed_key.0.geo_backup_user_assigned_identity_id",
+						},
+					},
 				},
 			},
 		},
